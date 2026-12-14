@@ -22,6 +22,7 @@
   let lastGuidedGameId = '';
   let draftDirty = false;
   let lastSubmitButton = null;
+  let weeklyResults = null;
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
@@ -359,7 +360,7 @@
     main.innerHTML = `
       <section class="picks-hero"><div class="container picks-hero-row"><div><p class="eyebrow">${card.season} Regular Season</p><h1 class="display picks-title">Make your Week ${card.week} picks</h1><p class="picks-intro">Choose one winner for every matchup. Each game stays open until its scheduled kickoff.</p></div><div class="player-card" aria-label="Current player"><span class="player-avatar" aria-hidden="true">${escapeHtml(initials(playerName))}</span><div><small>Picking as</small><strong>${escapeHtml(playerName)}</strong></div></div></div></section>
       <div class="container picks-layout"><div class="picks-column">
-        <section class="card picks-progress-card" aria-labelledby="progress-title"><div class="picks-progress-copy"><p class="eyebrow">Your Week ${card.week} card</p><h2 class="display" id="progress-title"><span data-selected-count>0</span> of ${card.games.length} selected</h2><p data-progress-message>Loading your progress…</p></div><div class="progress-ring" data-progress-ring style="--progress:0%"><strong data-progress-percent>0%</strong><span>Complete</span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar style="width:0%"></span></div></section>
+        <section class="card picks-progress-card" aria-labelledby="progress-title"><div class="picks-progress-copy"><p class="eyebrow">Your Week ${card.week} card</p><h2 class="display" id="progress-title"><span data-selected-count>0</span> of ${card.games.length} selected</h2><div class="picks-weekly-results" data-weekly-results hidden aria-live="polite" aria-atomic="true"><p data-weekly-results-total></p><small>Results include completed games only.</small></div><p data-progress-message>Loading your progress…</p></div><div class="progress-ring" data-progress-ring style="--progress:0%"><strong data-progress-percent>0%</strong><span>Complete</span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar style="width:0%"></span></div></section>
         <div class="pick-notice" role="note"><span class="notice-clock" aria-hidden="true">◷</span><div><strong>Games lock individually</strong><p>${lockedCount ? `${lockedCount} game${lockedCount === 1 ? ' is' : 's are'} already locked. ` : ''}You may change every open pick until that matchup begins.</p></div></div>
         ${groupedGames().map(renderDay).join('')}
         <section class="card tiebreaker-card" data-tiebreaker-card><div><p class="eyebrow">Weekly tiebreaker</p><h2 class="display">Total combined points</h2><p>Enter the total points you predict for the final game of the week.</p></div><label class="tiebreaker-input"><span class="sr-only">Total combined points</span><input type="number" min="0" max="200" inputmode="numeric" placeholder="—" data-tiebreaker value="${escapeHtml(card.tiebreaker)}"${card.picks_open ? '' : ' disabled'}><small>Points</small></label></section>
@@ -553,6 +554,7 @@
 
       clearDraft();
       updateSaveStatus();
+      if (weeklyResults) weeklyResults.refreshAfterSave();
 
       const confirmation = document.querySelector('[data-confirmation]');
       confirmation.hidden = false;
@@ -655,6 +657,13 @@
 
       restoreNewerDraft();
       renderPage();
+      if (window.SonoranPicksWeeklyResults) {
+        weeklyResults = window.SonoranPicksWeeklyResults.create({
+          card, apiUrl: API_URL, apiVersion: API_VERSION,
+          competitionId: COMPETITION_ID, playerToken
+        });
+        weeklyResults.start();
+      }
 
     } catch (error) {
       renderFatal(error.message);
@@ -663,3 +672,4 @@
 
   initialize();
 })();
+
