@@ -1,6 +1,6 @@
 /* Weekly results are separate from selection/submission progress. */
 .picks-weekly-results { margin-top: 12px; }
 .picks-weekly-results[hidden] { display: none; }
-.picks-progress-copy .picks-weekly-results p { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.6; }
-.picks-weekly-results small { display: block; margin-top: 2px; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.picks-progress-copy .picks-weekly-results p { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.picks-progress-copy .picks-weekly-results small { display: block; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.25; }
 .picks-progress-copy .picks-weekly-results.is-unavailable p { color: var(--muted); font-weight: 500; }
