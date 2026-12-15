@@ -4,3 +4,11 @@
 .picks-progress-copy .picks-weekly-results p { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.4; }
 .picks-progress-copy .picks-weekly-results small { display: block; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.25; }
 .picks-progress-copy .picks-weekly-results.is-unavailable p { color: var(--muted); font-weight: 500; }
+
+
+.picks-weekly-rank { display: inline-block; white-space: nowrap; }
+.picks-weekly-rank::before { content: " | "; white-space: pre; font-weight: 400; }
+@media (max-width: 700px) {
+  .picks-weekly-rank { display: block; }
+  .picks-weekly-rank::before { content: none; }
+}
